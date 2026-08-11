@@ -31,6 +31,8 @@ from threading import Thread, Event
 from queue import Queue, Empty
 from time import sleep
 
+from .common import emu_user_suffix
+
 
 DIRECTION_UP     = 'up'
 DIRECTION_DOWN   = 'down'
@@ -74,7 +76,7 @@ def stick_address():
     HAT's joystick. On UNIX we try ``/dev/shm`` then fall back to ``/tmp``
     (UNIX sockets); on Windows we use localhost.
     """
-    fname = 'rpi-sense-emu-stick'
+    fname = 'rpi-sense-emu-stick' + emu_user_suffix()
     if sys.platform.startswith('win'):
         # use UDP sockets on Windows
         return (socket.AF_INET, socket.SOCK_DGRAM, ('127.0.0.1', 53753))
@@ -102,7 +104,7 @@ def init_stick_client():
     if family == socket.AF_INET:
         client.bind(('127.0.0.1', 0))
     elif family == socket.AF_UNIX:
-        fname = 'rpi-sense-emu-client-%d' % os.getpid()
+        fname = 'rpi-sense-emu-client%s-%d' % (emu_user_suffix(), os.getpid())
         addr_path = os.path.dirname(addr)
         try:
             os.unlink(os.path.join(addr_path, fname))

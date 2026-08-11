@@ -26,6 +26,8 @@ from threading import Thread, Event
 
 import numpy as np
 
+from .common import emu_user_suffix
+
 
 GAMMA_DEFAULT = [
     0,  0,  0,  0,  0,  0,  1,  1,
@@ -43,7 +45,7 @@ def screen_filename():
     # returns the file used to represent the state of the emulated sense HAT's
     # screen. On UNIX we try /dev/shm then fall back to /tmp; on Windows we
     # use whatever %TEMP% points at
-    fname = 'rpi-sense-emu-screen'
+    fname = 'rpi-sense-emu-screen' + emu_user_suffix()
     if sys.platform.startswith('win'):
         # just use a temporary file on Windows
         return os.path.join(os.environ['TEMP'], fname)

@@ -22,6 +22,8 @@ import io
 import errno
 from time import time, sleep
 
+from .common import emu_user_suffix
+
 
 if sys.platform.startswith('win'):
     import ctypes
@@ -74,7 +76,7 @@ def lock_filename():
     ``/dev/shm`` then fall back to ``/tmp``; on Windows we use whatever
     ``%TEMP%`` contains
     """
-    fname = 'rpi-sense-emu-pid'
+    fname = 'rpi-sense-emu-pid' + emu_user_suffix()
     if sys.platform.startswith('win'):
         # just use a temporary file on Windows
         return os.path.join(os.environ['TEMP'], fname)

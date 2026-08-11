@@ -30,7 +30,7 @@ from threading import Thread, Event
 
 import numpy as np
 
-from .common import clamp
+from .common import clamp, emu_user_suffix
 
 
 # See LSM9DS1 data-sheet for details of register values
@@ -59,7 +59,7 @@ def imu_filename():
     IMU sensors. On UNIX we try ``/dev/shm`` then fall back to ``/tmp``; on
     Windows we use whatever ``%TEMP%`` contains.
     """
-    fname = 'rpi-sense-emu-imu'
+    fname = 'rpi-sense-emu-imu' + emu_user_suffix()
     if sys.platform.startswith('win'):
         # just use a temporary file on Windows
         return os.path.join(os.environ['TEMP'], fname)

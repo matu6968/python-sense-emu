@@ -17,6 +17,8 @@
 # along with this program. If not, see <http://www.gnu.org/licenses/>
 
 import io
+import os
+import sys
 import errno
 from struct import Struct
 from collections import namedtuple
@@ -80,3 +82,27 @@ def slow_pi():
         if e.errno == errno.ENOENT:
             return False
         raise
+
+
+def emu_user_suffix():
+    """
+    Return a per-user suffix which is appended to the names of all shared
+    files and sockets used by the emulator. This allows multiple users to run
+    the emulator concurrently on the same machine without colliding over the
+    shared state in ``/dev/shm`` (or ``/tmp``).
+
+    By default the suffix is the current user's UID on UNIX, or ``%USERNAME%``
+    on Windows. It can be overridden with the ``SENSE_EMU_ID`` environment
+    variable, e.g. to run several independent instances under one account, or
+    to deliberately share one instance between users (all parties would set
+    the same ``SENSE_EMU_ID``).
+    """
+    suffix = os.environ.get('SENSE_EMU_ID')
+    if suffix is None:
+        if sys.platform.startswith('win'):
+            suffix = os.environ.get('USERNAME', '')
+        else:
+            suffix = str(os.getuid())
+    # keep the name filesystem-safe
+    suffix = ''.join(c for c in suffix if c.isalnum() or c in '-_.')
+    return '-' + suffix if suffix else ''

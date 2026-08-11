@@ -30,7 +30,7 @@ from math import isnan
 
 import numpy as np
 
-from .common import clamp
+from .common import clamp, emu_user_suffix
 
 
 # See HTS221 data-sheet for details of register values
@@ -66,7 +66,7 @@ def humidity_filename():
     humidity sensor. On UNIX we try ``/dev/shm`` then fall back to ``/tmp``; on
     Windows we use whatever ``%TEMP%`` contains
     """
-    fname = 'rpi-sense-emu-humidity'
+    fname = 'rpi-sense-emu-humidity' + emu_user_suffix()
     if sys.platform.startswith('win'):
         # just use a temporary file on Windows
         return os.path.join(os.environ['TEMP'], fname)
