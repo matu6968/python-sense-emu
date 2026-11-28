@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "sense-emu"
-version = "1.2.2"
+version = "1.2.3"
 description = "The Raspberry Pi Sense HAT Emulator library"
 authors = ["Raspberry Pi Foundation <info@raspberrypi.org>"]
 license = "LGPL-2.1-or-later"
