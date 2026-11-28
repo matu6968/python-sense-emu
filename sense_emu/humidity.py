@@ -37,7 +37,7 @@ from .common import clamp, emu_user_suffix
 HUMIDITY_FACTOR = 256
 TEMP_FACTOR = 64
 HUMIDITY_DATA = Struct(
-    '@'   # native mode
+    '='   # native mode
     'B'   # humidity sensor type
     '6p'  # humidity sensor name
     'B'   # H0

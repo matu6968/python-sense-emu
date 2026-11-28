@@ -39,7 +39,7 @@ GYRO_FACTOR = 57.142857
 COMPASS_FACTOR = 7142.8571
 ORIENT_FACTOR = 5214.1892
 IMU_DATA = Struct(
-    '@'   # native mode
+    '='   # native mode
     'B'   # IMU sensor type
     '20p' # IMU sensor name
     'Q'   # timestamp

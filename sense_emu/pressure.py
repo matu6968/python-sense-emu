@@ -38,7 +38,7 @@ PRESSURE_FACTOR = 4096
 TEMP_OFFSET = 37
 TEMP_FACTOR = 480
 PRESSURE_DATA = Struct(
-    '@'   # native mode
+    '='   # native mode
     'B'   # pressure sensor type
     '6p'  # pressure sensor name
     'l'   # P_REF
