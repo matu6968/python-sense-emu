@@ -9,6 +9,12 @@ application is provided to permit manipulation of the emulated sensors, along
 with command line utilities for recording and playing back sensor readings from
 an actual HAT.
 
+This repo combines the latest changes from the `bhimebau/python-sense-emu`_ and 
+`bletvaska/python-sense-emu`_ repos, which add Slovak translation, poetry packaging,
+and per-user shared memory naming for multi-user support as downstream repos didn't 
+decide merging it.
+
+
 Links
 =====
 
@@ -22,6 +28,8 @@ Links
 * Packages can be downloaded from `PyPI`_, but reading the installation
   instructions is likely to be more useful
 
+.. _bhimebau/python-sense-emu: https://github.com/bhimebau/python-sense-emu
+.. _bletvaska/python-sense-emu: https://github.com/bletvaska/python-sense-emu
 .. _Sense HAT: https://www.raspberrypi.org/products/sense-hat/
 .. _source code: https://github.com/RPi-Distro/python-sense-emu
 .. _bug tracker: https://github.com/RPi-Distro/python-sense-emu/issues
